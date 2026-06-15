@@ -4,10 +4,10 @@
  * All HTTP calls to the FastAPI backend.
  */
 
-const BASE = '/api';
+const API_BASE = process.env.VITE_API_URL || 'http://localhost:8000';
 
 async function req(path, options = {}) {
-  const res = await fetch(BASE + path, {
+  const res = await fetch(API_BASE + path, {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   });
